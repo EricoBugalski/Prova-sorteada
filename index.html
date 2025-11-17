@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAEP - Gestão de Estoque</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="telaLogin" class="tela container">
+        <h2>Login</h2>
+        <div class="form-group">
+            <label>Usuário:</label>
+            <input type="text" id="loginUser" value="admin">
+        </div>
+        <div class="form-group">
+            <label>Senha:</label>
+            <input type="password" id="loginPass" value="123">
+        </div>
+        <button id="btnLogin">Entrar</button>
+    </div>
+
+    <div id="telaPrincipal" class="tela container">
+        <div class="header">
+            <h3>Sistema de Gestão</h3>
+            <span id="nomeUsuarioLogado"></span>
+            <button id="btnLogout">Sair</button>
+        </div>
+        <hr>
+        <button id="btnIrProdutos">Cadastro de Produto</button>
+        <button id="btnIrEstoque">Gestão de Estoque</button>
+    </div>
+
+    <div id="telaProdutos" class="tela container">
+        <div class="header">
+            <h3>Cadastro de Produto</h3>
+            <button id="btnVoltarPrincipal1">Voltar</button>
+        </div>
+        
+        <h4>Novo Produto / Edição</h4>
+        <input type="hidden" id="produtoId">
+        <div class="form-group">
+            <label>Nome:</label>
+            <input type="text" id="produtoNome">
+        </div>
+        <div class="form-group">
+            <label>Estoque Inicial:</label>
+            <input type="number" id="produtoEstoque" value="0">
+        </div>
+        <div class="form-group">
+            <label>Estoque Mínimo:</label>
+            <input type="number" id="produtoMinimo" value="0">
+        </div>
+        <button id="btnSalvarProduto">Salvar</button>
+        <button id="btnLimparForm">Limpar</button>
+
+        <hr>
+        <h4>Produtos Cadastrados</h4>
+        <div class="form-group">
+            <label>Buscar:</label>
+            <input type="text" id="buscaProduto">
+            <button id="btnBuscarProduto">Buscar</button>
+        </div>
+        
+        <table id="tabelaProdutos">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Estoque</th>
+                    <th>Mínimo</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="telaEstoque" class="tela container">
+        <div class="header">
+            <h3>Gestão de Estoque</h3>
+            <button id="btnVoltarPrincipal2">Voltar</button>
+        </div>
+
+        <h4>Nova Movimentação</h4>
+        <div class="form-group">
+            <label>Produto:</label>
+            <select id="selectProdutoEstoque">
+                <option value="">Selecione...</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Tipo:</label>
+            <input type="radio" name="tipoMov" value="entrada" checked> Entrada
+            <input type="radio" name="tipoMov" value="saida"> Saída
+        </div>
+        <div class="form-group">
+            <label>Quantidade:</label>
+            <input type="number" id="movQtd" value="1">
+        </div>
+        <div class="form-group">
+            <label>Data:</label>
+            <input type="date" id="movData">
+        </div>
+        <button id="btnSalvarMov">Registrar</button>
+
+        <hr>
+        <h4>Estoque Atual (Ordem Alfabética)</h4>
+        <ul id="listaProdutosEstoque">
+        </ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
